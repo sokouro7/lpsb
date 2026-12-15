@@ -326,7 +326,8 @@ const CONTACT = {
   email: "maxence.desbois@laposte.fr",   // à vérifier
   phone: "",                              // ex. "06 00 00 00 00" (laisser vide pour masquer)
   linkedin: "https://www.linkedin.com/in/maxence-desbois/",
-  web3formsKey: "f39b2459-67f5-41d4-91a9-e18eb09dce53"                        // clé reçue par mail sur web3forms.com
+  web3formsKey: "f39b2459-67f5-41d4-91a9-e18eb09dce53",
+  confirmation: "Je reviens vers vous très vite pour en parler."   // texte affiché après l envoi
 };
 
 /* ===== Questions ===== */
@@ -647,7 +648,7 @@ function sendAnswers(body,C,top){
 }
 function setStatus(k){
   const st=document.getElementById('sendStatus'), btn=document.getElementById('mailBtn');
-  if(k==='ok'){ st.innerHTML="✅ <b>C'est envoyé.</b> Je reviens vers vous sous 48 heures ouvrées."; st.style.display='flex'; btn.innerHTML='Ajouter un message <span aria-hidden="true">→</span>'; }
+  if(k==='ok'){ st.innerHTML="✅ <b>C'est bien reçu.</b> "+CONTACT.confirmation; st.style.display='flex'; btn.innerHTML='Ajouter un message <span aria-hidden="true">→</span>'; }
   else if(k==='manual'){ st.innerHTML="Un dernier clic : envoyez-moi vos réponses avec le bouton ci-dessous."; st.style.display='flex'; }
   else { st.style.display='none'; }
 }
