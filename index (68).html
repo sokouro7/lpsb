@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vos projets 2027 | La Poste Solutions Business</title>
+<meta name="description" content="Répondez à quelques questions et découvrez les leviers de communication adaptés à vos projets 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1636;
+    --navy-2:#14245A;
+    --blue:#1F3FA8;
+    --yellow:#FFC300;
+    --yellow-soft:#FFF4CC;
+    --ink:#0F172A;
+    --muted:#5B6478;
+    --line:#E3E7F0;
+    --bg:#F5F7FB;
+    --white:#fff;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Montserrat',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{background:var(--navy);color:#fff}
+  .top{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
+  .brand{font-weight:800;letter-spacing:.02em;line-height:1.05;font-size:15px}
+  .brand span{display:block;color:var(--yellow);font-size:17px}
+  .brand small{display:block;font-weight:600;font-size:11px;letter-spacing:.14em;opacity:.9}
+  .top a.cta-mini{font-size:13px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.3);padding:9px 14px;border-radius:999px;transition:.2s}
+  .top a.cta-mini:hover{background:rgba(255,255,255,.1)}
+
+  /* Hero */
+  .hero{background:radial-gradient(1200px 500px at 85% 0%,#2A3F95 0%,transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:40px 0 72px;position:relative;overflow:hidden}
+  .hero h1{font-size:clamp(30px,5.4vw,54px);font-weight:800;line-height:1.08;letter-spacing:-.02em;max-width:760px}
+  .hero h1 em{font-style:normal;color:var(--yellow)}
+  .hero p.lead{margin-top:18px;font-size:clamp(16px,2.2vw,19px);opacity:.88;max-width:620px}
+  .pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}
+  .pill svg{flex:none}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:700;font-size:16px;border:0;cursor:pointer;border-radius:14px;padding:16px 24px;text-decoration:none;transition:transform .15s,box-shadow .2s,background .2s}
+  .btn-yellow{background:var(--yellow);color:var(--navy);box-shadow:0 8px 24px rgba(255,195,0,.25)}
+  .btn-yellow:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(255,195,0,.35)}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--navy-2)}
+  .btn-line{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .btn-line:hover{border-color:var(--navy)}
+  .hint{font-size:13px;opacity:.7}
+
+  /* Quiz card */
+  .quiz-section{margin-top:-40px;position:relative;z-index:2}
+  .card{background:#fff;border-radius:24px;box-shadow:0 20px 60px rgba(11,22,54,.12);padding:28px}
+  @media(min-width:720px){.card{padding:40px}}
+  .progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--yellow);border-radius:99px;transition:width .35s ease}
+  .step-meta{display:flex;justify-content:space-between;margin:14px 0 6px;font-size:13px;color:var(--muted);font-weight:600}
+  .q{display:none;animation:fade .35s ease}
+  .q.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .q h2{font-size:clamp(21px,3vw,28px);font-weight:800;letter-spacing:-.01em;line-height:1.2;margin-top:6px}
+  .q .sub{color:var(--muted);margin-top:6px;font-size:15px}
+  .opts{display:grid;gap:12px;margin-top:22px}
+  @media(min-width:640px){.opts.cols-2{grid-template-columns:1fr 1fr}.opts.cols-3{grid-template-columns:repeat(3,1fr)}}
+  .opt{display:flex;gap:14px;align-items:flex-start;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+  .opt:hover{border-color:#B9C2D8;transform:translateY(-1px)}
+  .opt .ico{flex:none;width:42px;height:42px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:21px}
+  .opt b{display:block;font-size:16px}
+  .opt small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px;line-height:1.4}
+  .opt .check{margin-left:auto;flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #C5CCDC;display:grid;place-items:center;transition:.15s}
+  .opt.multi .check{border-radius:7px}
+  .opt.sel{border-color:var(--navy);background:#F7F9FF}
+  .opt.sel .ico{background:var(--yellow-soft)}
+  .opt.sel .check{background:var(--navy);border-color:var(--navy)}
+  .opt.sel .check::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:12px}
+  .nav .back{background:none;border:0;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;padding:10px 4px}
+  .nav .back:hover{color:var(--ink)}
+  .nav .back[hidden]{visibility:hidden;display:block}
+  .btn[disabled]{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+
+  /* Results */
+  .result{display:none;animation:fade .4s ease}
+  .result.active{display:block}
+  .result .kicker{display:inline-block;background:var(--yellow-soft);color:#7A5B00;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:8px}
+  .result h2{font-size:clamp(23px,3.4vw,32px);font-weight:800;letter-spacing:-.01em;margin-top:12px;line-height:1.15}
+  .result .recap{color:var(--muted);margin-top:8px}
+  .reco{display:grid;gap:14px;margin-top:24px}
+  @media(min-width:720px){.reco{grid-template-columns:1fr 1fr}}
+  .reco-item{border:1.5px solid var(--line);border-radius:18px;padding:20px;position:relative;background:#fff}
+  .reco-item:first-child{border-color:var(--navy);box-shadow:0 10px 30px rgba(11,22,54,.08)}
+  .reco-item .rank{position:absolute;top:-11px;left:18px;background:var(--navy);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;padding:4px 9px;border-radius:99px;text-transform:uppercase}
+  .reco-item:first-child .rank{background:var(--yellow);color:var(--navy)}
+  .reco-item h3{font-size:17px;font-weight:800;display:flex;gap:10px;align-items:center}
+  .reco-item h3 .e{font-size:22px}
+  .reco-item p{color:var(--muted);font-size:14.5px;margin-top:6px}
+  .reco-item .ex{margin-top:10px;font-size:13.5px;background:var(--bg);border-radius:10px;padding:10px 12px;color:var(--ink)}
+  .reco-item .ex b{font-weight:700}
+  .next{margin-top:28px;background:var(--navy);color:#fff;border-radius:20px;padding:24px;display:grid;gap:16px}
+  @media(min-width:720px){.next{grid-template-columns:1.4fr 1fr;align-items:center;padding:28px 32px}}
+  .next h3{font-size:20px;font-weight:800}
+  .next p{opacity:.82;font-size:14.5px;margin-top:4px}
+  .next .acts{display:flex;flex-direction:column;gap:10px}
+  .restart{background:none;border:0;font:inherit;font-weight:600;color:var(--muted);margin-top:18px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+  /* Sections */
+  section.block{padding:72px 0 0}
+  .s-head{max-width:640px}
+  .s-head .kicker{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  .s-head h2{font-size:clamp(25px,3.6vw,36px);font-weight:800;letter-spacing:-.015em;line-height:1.15;margin-top:8px}
+  .s-head p{color:var(--muted);margin-top:10px}
+  .families{display:grid;gap:16px;margin-top:30px}
+  @media(min-width:700px){.families{grid-template-columns:1fr 1fr}}
+  @media(min-width:1000px){.families{grid-template-columns:repeat(3,1fr)}}
+  .fam{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .fam-h{display:flex;gap:12px;align-items:center}
+  .fam-h .ico{width:44px;height:44px;border-radius:12px;background:var(--navy);display:grid;place-items:center;font-size:20px}
+  .fam-h h3{font-size:17px;font-weight:800;line-height:1.2}
+  .fam-h small{display:block;color:var(--muted);font-weight:600;font-size:12.5px}
+  .fam ul{list-style:none;margin-top:14px;display:grid;gap:10px}
+  .fam li{font-size:14px;color:var(--muted);padding-left:16px;position:relative}
+  .fam li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--yellow)}
+  .fam li b{color:var(--ink);font-weight:700}
+
+  .steps{display:grid;gap:14px;margin-top:30px;counter-reset:s}
+  @media(min-width:800px){.steps{grid-template-columns:repeat(4,1fr)}}
+  .st{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;counter-increment:s}
+  .st::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--yellow);color:var(--navy);font-weight:800}
+  .st h3{font-size:16px;font-weight:800;margin-top:14px}
+  .st p{color:var(--muted);font-size:14px;margin-top:4px}
+
+  .contact{margin:72px 0 0;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:26px;padding:32px;display:grid;gap:22px}
+  @media(min-width:800px){.contact{grid-template-columns:1.3fr 1fr;align-items:center;padding:44px}}
+  .contact h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.15}
+  .contact h2 em{font-style:normal;color:var(--yellow)}
+  .contact p{opacity:.85;margin-top:10px}
+  .who{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px}
+  .who .name{font-weight:800;font-size:18px}
+  .who .role{opacity:.8;font-size:14px}
+  .who .links{display:grid;gap:10px;margin-top:16px}
+  .who .links a{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:14.5px;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.08);transition:.15s}
+  .who .links a:hover{background:rgba(255,255,255,.16)}
+  footer{padding:36px 0 48px;color:var(--muted);font-size:13px;text-align:center}
+  .fields{display:grid;gap:12px;margin-top:22px}
+  @media(min-width:640px){.fields{grid-template-columns:1fr 1fr}}
+  .field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+  .field input{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;outline:none;transition:border-color .15s}
+  .field input:focus{border-color:var(--navy)}
+  .limit{font-size:13px;color:#A15C00;font-weight:600;margin-top:10px;min-height:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chips span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--muted)}
+  .reco-item ul{list-style:none;margin-top:10px;display:grid;gap:6px}
+  .reco-item li{font-size:13.5px;padding-left:22px;position:relative;color:var(--ink)}
+  .reco-item li::before{content:"✓";position:absolute;left:0;top:0;color:#0F8A4F;font-weight:800}
+  .tip{margin-top:20px;background:var(--yellow-soft);border-radius:14px;padding:14px 16px;font-size:14.5px;display:flex;gap:10px}
+  .tip b{font-weight:700}
+  .rgpd{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.5}
+  .rgpd a{color:var(--muted)}
+  .sent{display:none;margin-top:14px;gap:10px;background:#E8F6EE;color:#0B5C34;border-radius:14px;padding:14px 16px;font-size:14.5px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <div class="brand"><span>LA POSTE</span><small>SOLUTIONS BUSINESS</small></div>
+    <a class="cta-mini" href="#solutions">Nos solutions</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Préparez dès maintenant vos projets <em>pour 2027</em></h1>
+    <p class="lead">Deux minutes pour faire le point. Vous repartez avec les leviers les plus utiles pour votre activité, et un interlocuteur sur votre zone pour les mettre en place.</p>
+    <div class="pills">
+      <span class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="#FFC300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Communiquer</span>
+      <span class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="#FFC300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Fidéliser</span>
+      <span class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="#FFC300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Développer</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-yellow" href="#quiz">Commencer <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#solutions">Voir toutes les solutions</a>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="wrap quiz-section" id="quiz">
+  <div class="card">
+    <div id="quizBody">
+      <div class="progress"><i id="bar"></i></div>
+      <div class="step-meta"><span id="stepLabel">Question 1 sur 12</span><span>≈ 2 min</span></div>
+      <div id="qWrap"></div>
+      <div class="nav">
+        <button class="back" id="back" hidden>← Retour</button>
+        <button class="btn btn-navy" id="next" disabled>Suivant <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="result" id="result">
+      <span class="kicker">Votre plan 2027</span>
+      <h2 id="resTitle">Les leviers qui vous correspondent</h2>
+      <div class="chips" id="chips"></div>
+      <div class="reco" id="reco"></div>
+      <div class="tip" id="tip"></div>
+      <div class="sent" id="sendStatus"></div>
+
+      <div class="next">
+        <div>
+          <h3>On en parle 15 minutes ?</h3>
+          <p>Je regarde avec vous votre zone, vos objectifs et votre calendrier, puis je vous envoie une proposition écrite et chiffrée.</p>
+        </div>
+        <div class="acts">
+          <a class="btn btn-yellow" id="mailBtn" href="#">Recevoir ma proposition <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" id="telBtn" href="#">Appeler Maxence</a>
+        </div>
+      </div>
+      <button class="restart" id="restart">Refaire le questionnaire</button>
+    </div>
+  </div>
+</div>
+
+<!-- SOLUTIONS -->
+<section class="block" id="solutions">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="kicker">Nos solutions</div>
+      <h2>Une agence de communication, avec la force du réseau La Poste</h2>
+      <p>Du quartier à la France entière, nous combinons les canaux qui touchent vraiment vos clients. Chaque campagne est construite sur mesure.</p>
+    </div>
+
+    <div class="families">
+      <div class="fam">
+        <div class="fam-h"><span class="ico">📬</span><div><h3>Dans les boîtes aux lettres</h3><small>Le canal le plus lu</small></div></div>
+        <ul>
+          <li><b>Prospectus ciblés par quartier</b> : vos offres distribuées autour de votre point de vente, avec preuve de dépôt.</li>
+          <li><b>Courrier personnalisé</b> : relance, invitation, offre de fidélité, ouverture de magasin, à vos clients ou à un fichier loué.</li>
+        </ul>
+      </div>
+      <div class="fam">
+        <div class="fam-h"><span class="ico">🎯</span><div><h3>Data et ciblage</h3><small>Toucher les bonnes personnes</small></div></div>
+        <ul>
+          <li><b>Location de fichiers</b> : particuliers et entreprises, adresses, e-mails, mobiles, selon vos critères.</li>
+          <li><b>Étude de zone de chalandise</b> : savoir où sont vos clients et où sont ceux qui leur ressemblent.</li>
+          <li><b>Valorisation de votre base clients</b> : nettoyage, mise à jour et enrichissement.</li>
+        </ul>
+      </div>
+      <div class="fam">
+        <div class="fam-h"><span class="ico">💬</span><div><h3>Messages directs</h3><small>Rapides et mesurables</small></div></div>
+        <ul>
+          <li><b>Campagnes SMS</b> : un message court, avec un mini-site pour présenter votre offre.</li>
+          <li><b>E-mailing</b> : vers vos clients ou vers un fichier ciblé de professionnels ou de particuliers.</li>
+        </ul>
+      </div>
+      <div class="fam">
+        <div class="fam-h"><span class="ico">📱</span><div><h3>Publicité digitale</h3><small>Être trouvé au bon moment</small></div></div>
+        <ul>
+          <li><b>Facebook et Instagram</b> : publicités géolocalisées autour de vos établissements.</li>
+          <li><b>Google</b> : annonces et référencement pour apparaître quand on vous cherche.</li>
+        </ul>
+      </div>
+      <div class="fam">
+        <div class="fam-h"><span class="ico">📺</span><div><h3>Affichage et TV</h3><small>Marquer les esprits</small></div></div>
+        <ul>
+          <li><b>Affichage urbain</b> : abribus et écrans digitaux dans la rue.</li>
+          <li><b>Publicité TV</b> : des formats accessibles, ciblés par zone.</li>
+        </ul>
+      </div>
+      <div class="fam">
+        <div class="fam-h"><span class="ico">🎨</span><div><h3>Création de contenus</h3><small>Des messages qui donnent envie</small></div></div>
+        <ul>
+          <li><b>Visuels et vidéos</b> : pour vos campagnes, vos réseaux sociaux et vos supports imprimés.</li>
+          <li><b>Conception des messages</b> : accroche, offre, appel à l'action.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="block">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="kicker">Comment ça se passe</div>
+      <h2>Simple, du premier échange au bilan</h2>
+    </div>
+    <div class="steps">
+      <div class="st"><h3>Un échange de 15 minutes</h3><p>Vos objectifs, votre zone, votre calendrier.</p></div>
+      <div class="st"><h3>Une proposition écrite</h3><p>Les leviers retenus, le ciblage et le budget, noir sur blanc.</p></div>
+      <div class="st"><h3>On s'occupe de tout</h3><p>Création, ciblage, diffusion : un seul interlocuteur.</p></div>
+      <div class="st"><h3>Un bilan chiffré</h3><p>Ce que la campagne a produit, et la suite à donner.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="wrap">
+  <div class="contact" id="contact">
+    <div>
+      <h2>Votre interlocuteur dans l'<em>Essonne</em> et le <em>Val-de-Marne</em></h2>
+      <p>J'accompagne les commerces, artisans, PME et ETI du 91 et du 94 sur leurs actions de communication locales et nationales.</p>
+    </div>
+    <div class="who">
+      <div class="name">Maxence Desbois</div>
+      <div class="role">La Poste Solutions Business · 91 et 94</div>
+      <div class="links" id="whoLinks"></div>
+    </div>
+  </div>
+</div>
+
+<footer>La Poste Solutions Business · Groupe La Poste</footer>
+
+<script>
+/* ===== À PERSONNALISER ===== */
+const CONTACT = {
+  email: "maxence.desbois@laposte.fr",   // à vérifier
+  phone: "",                              // ex. "06 00 00 00 00" (laisser vide pour masquer)
+  linkedin: "https://www.linkedin.com/in/maxence-desbois/",
+  web3formsKey: ""                        // clé reçue par mail sur web3forms.com
+};
+
+/* ===== Questions ===== */
+const ENT = ['tpe','pme','sante_pro','public'];
+const Q = [
+ {key:'goals',type:'multi',max:3,cols:2,title:"Qu'attendez-vous de votre prochaine campagne ?",sub:"Jusqu'à 3 réponses.",opts:[
+  {v:'magasin',i:'🏪',t:"Plus de monde en point de vente",s:"Trafic en magasin, en agence, au restaurant"},
+  {v:'site',i:'🖱️',t:"Plus de visites sur votre site",s:"Trafic web, ventes ou réservations en ligne"},
+  {v:'leads',i:'🎯',t:"Trouver de nouveaux clients",s:"Contacts, demandes de devis, rendez-vous"},
+  {v:'fidel',i:'🤝',t:"Faire revenir vos clients",s:"Réactiver, fidéliser, faire racheter"},
+  {v:'nouveaute',i:'🚀',t:"Lancer une nouveauté",s:"Ouverture, nouveau produit, nouvelle offre"},
+  {v:'notoriete',i:'📣',t:"Vous faire connaître",s:"Notoriété, image, présence locale"},
+  {v:'evenement',i:'📅',t:"Annoncer un événement",s:"Portes ouvertes, salon, vente privée, soldes"}]},
+ {key:'secteur',type:'single',cols:2,title:"Votre secteur d'activité",sub:"Pour vous proposer des exemples qui vous ressemblent.",opts:[
+  {v:'commerce',i:'🛍️',t:"Commerce de détail"},
+  {v:'restauration',i:'🍽️',t:"Restauration, hôtellerie, loisirs"},
+  {v:'artisan',i:'🛠️',t:"Artisanat, bâtiment, services à domicile"},
+  {v:'sante',i:'💪',t:"Santé, beauté, sport, bien-être"},
+  {v:'auto',i:'🚗',t:"Automobile, mobilité"},
+  {v:'immo',i:'🔑',t:"Immobilier"},
+  {v:'b2b',i:'🏭',t:"Services aux entreprises, industrie, négoce"},
+  {v:'collectivite',i:'🏛️',t:"Collectivité, association, enseignement"}]},
+ {key:'etab',type:'single',cols:2,title:"Combien d'établissements avez-vous ?",sub:"Boutiques, agences, restaurants, sites…",opts:[
+  {v:'un',i:'1️⃣',t:"Un seul"},
+  {v:'quelques',i:'🔢',t:"De 2 à 5"},
+  {v:'reseau',i:'🕸️',t:"6 ou plus, ou un réseau"},
+  {v:'aucun',i:'💻',t:"Aucun lieu qui accueille du public",s:"Vente en ligne, à domicile, chez le client"}]},
+ {key:'cible',type:'single',cols:3,title:"Vos clients sont plutôt…",sub:"Ceux que vous voulez toucher en 2027.",opts:[
+  {v:'part',i:'🏠',t:"Des particuliers"},
+  {v:'ent',i:'🏢',t:"Des entreprises",s:"Professionnels, donneurs d'ordre, collectivités"},
+  {v:'both',i:'🔀',t:"Les deux"}]},
+ {key:'souscible',type:'multi',max:3,cols:2,title:"Qui voulez-vous toucher en priorité ?",sub:"Jusqu'à 3 réponses.",opts:[
+  {v:'tous',i:'🌍',t:"Tous les foyers d'une zone",excl:true,when:a=>a.cible!=='ent'},
+  {v:'familles',i:'👨‍👩‍👧',t:"Les familles",when:a=>a.cible!=='ent'},
+  {v:'seniors',i:'🧓',t:"Les seniors",when:a=>a.cible!=='ent'},
+  {v:'jeunes',i:'🎓',t:"Les jeunes et étudiants",when:a=>a.cible!=='ent'},
+  {v:'actifs',i:'💼',t:"Les actifs et cadres",when:a=>a.cible!=='ent'},
+  {v:'proprio',i:'🏡',t:"Les propriétaires de maison",when:a=>a.cible!=='ent'},
+  {v:'arrivants',i:'📦',t:"Les nouveaux arrivants",when:a=>a.cible!=='ent'},
+  {v:'tpe',i:'🏪',t:"Commerçants et TPE",when:a=>a.cible!=='part'},
+  {v:'pme',i:'🏢',t:"PME et ETI",when:a=>a.cible!=='part'},
+  {v:'sante_pro',i:'🩺',t:"Professions de santé",when:a=>a.cible!=='part'},
+  {v:'public',i:'🏛️',t:"Collectivités et établissements publics",when:a=>a.cible!=='part'}]},
+ {key:'zone',type:'single',cols:2,title:"Sur quelle zone ?",sub:"Là où se trouvent les clients que vous visez.",opts:[
+  {v:'quartier',i:'📍',t:"Autour de mon établissement",s:"De quelques rues à quelques kilomètres"},
+  {v:'ville',i:'🏙️',t:"Ma ville et les communes voisines"},
+  {v:'dept',i:'🗺️',t:"Le département ou la région"},
+  {v:'france',i:'🇫🇷',t:"Toute la France"}]},
+ {key:'fichier',type:'multi',cols:2,title:"Avez-vous un fichier clients ?",sub:"Ce que vous avez déjà, même incomplet.",opts:[
+  {v:'postal',i:'📮',t:"Des adresses postales"},
+  {v:'emails',i:'📧',t:"Des adresses e-mail"},
+  {v:'mobiles',i:'📱',t:"Des numéros de mobile"},
+  {v:'none',i:'🚫',t:"Pas de fichier exploitable",excl:true}]},
+ {key:'canaux',type:'multi',cols:2,title:"Que faites-vous déjà pour communiquer ?",sub:"Plusieurs réponses possibles.",opts:[
+  {v:'social',i:'📱',t:"Réseaux sociaux"},
+  {v:'google',i:'🔎',t:"Google",s:"Annonces ou référencement"},
+  {v:'papier',i:'📬',t:"Prospectus ou courrier"},
+  {v:'direct',i:'💬',t:"E-mail ou SMS"},
+  {v:'media',i:'📺',t:"Affichage, radio ou TV"},
+  {v:'rien',i:'🌱',t:"Rien de régulier pour l'instant",excl:true}]},
+ {key:'site',type:'single',cols:2,title:"Avez-vous un site internet ?",opts:[
+  {v:'ecommerce',i:'🛒',t:"Oui, avec vente ou réservation en ligne"},
+  {v:'vitrine',i:'🖥️',t:"Oui, un site vitrine"},
+  {v:'reseaux',i:'📱',t:"Seulement des pages sur les réseaux"},
+  {v:'non',i:'✖️',t:"Pas encore"}]},
+ {key:'quand',type:'single',cols:2,title:"Quand souhaitez-vous lancer la campagne ?",sub:"Une campagne se prépare en général 3 à 6 semaines avant.",opts:[
+  {v:'janvier',i:'❄️',t:"Dès janvier"},
+  {v:'printemps',i:'🌱',t:"Au printemps",s:"Mars à juin"},
+  {v:'rentree',i:'🍂',t:"À la rentrée"},
+  {v:'fin',i:'🎄',t:"Pour la fin d'année"},
+  {v:'nsp',i:'🗓️',t:"Pas encore défini"}]},
+ {key:'budget',type:'single',cols:2,title:"Quel budget envisagez-vous pour une campagne ?",sub:"Indicatif : il nous aide à vous proposer les bons leviers.",opts:[
+  {v:'b1',i:'💶',t:"Moins de 2 000 €"},
+  {v:'b2',i:'💶',t:"De 2 000 à 5 000 €"},
+  {v:'b3',i:'💶',t:"De 5 000 à 15 000 €"},
+  {v:'b4',i:'💶',t:"Plus de 15 000 €"},
+  {v:'nsp',i:'🤔',t:"Je ne sais pas encore"}]},
+ {key:'contact',type:'form',title:"Dernière étape : où vous envoyer vos idées ?",sub:"Facultatif. Vos leviers s'affichent dans tous les cas.",fields:[
+  {v:'nom',l:"Prénom et nom",t:'text',ac:'name'},
+  {v:'entreprise',l:"Entreprise",t:'text',ac:'organization'},
+  {v:'ville',l:"Ville",t:'text',ac:'address-level2'},
+  {v:'tel',l:"Téléphone",t:'tel',ac:'tel'},
+  {v:'email',l:"E-mail",t:'email',ac:'email'}]}
+];
+
+/* ===== Leviers ===== */
+const OFFERS = [
+ {id:'isa',e:'📬',t:"Prospectus ciblés par quartier",d:"Vos offres dans les boîtes aux lettres autour de vous, rue par rue, avec preuve de dépôt.",goals:{magasin:3,nouveaute:3,evenement:2,notoriete:1,leads:1},cible:['part']},
+ {id:'courrier',e:'✉️',t:"Courrier personnalisé",d:"Un courrier nominatif à vos clients ou à un fichier loué : relance, invitation, offre de fidélité.",goals:{fidel:3,leads:2,evenement:2,magasin:2,nouveaute:1},cible:['part','ent']},
+ {id:'fichiers',e:'🎯',t:"Location de fichiers ciblés",d:"Des contacts de particuliers ou d'entreprises sélectionnés selon vos critères : zone, profil, secteur, taille.",goals:{leads:3,nouveaute:1},cible:['part','ent']},
+ {id:'zone',e:'🗺️',t:"Étude de zone de chalandise",d:"Savoir où habitent vos clients et où se trouvent ceux qui leur ressemblent, avant d'investir.",goals:{magasin:2,nouveaute:2,leads:1},cible:['part']},
+ {id:'base',e:'🧹',t:"Valorisation de votre fichier clients",d:"Nettoyer, mettre à jour et enrichir votre base pour que chaque message arrive à la bonne personne.",goals:{fidel:3},cible:['part','ent']},
+ {id:'sms',e:'💬',t:"Campagne SMS",d:"Un message court, lu dans les minutes qui suivent, avec un mini-site pour présenter votre offre.",goals:{fidel:3,magasin:2,evenement:2},cible:['part']},
+ {id:'email',e:'📧',t:"E-mailing",d:"Une campagne e-mail vers vos clients ou vers un fichier ciblé de professionnels ou de particuliers.",goals:{fidel:2,leads:2,site:2,evenement:1},cible:['part','ent']},
+ {id:'social',e:'📱',t:"Publicité Facebook et Instagram",d:"Des publicités géolocalisées, sur le téléphone des personnes que vous visez.",goals:{magasin:2,site:2,notoriete:2,nouveaute:2,evenement:2},cible:['part']},
+ {id:'sea',e:'🔎',t:"Annonces Google",d:"Apparaître en haut des résultats au moment où l'on cherche ce que vous proposez.",goals:{site:3,leads:3},cible:['part','ent']},
+ {id:'seo',e:'🌐',t:"Référencement de votre site",d:"Mieux ressortir sur Google dans la durée, sans payer chaque clic.",goals:{site:2,leads:1,notoriete:1},cible:['part','ent']},
+ {id:'affiliation',e:'🤝',t:"Campagnes à la performance",d:"Des partenaires (sites, comparateurs, influenceurs) vous envoient des clients : vous payez au résultat.",goals:{site:3,leads:1},cible:['part','ent']},
+ {id:'affichage',e:'🚏',t:"Affichage urbain",d:"Abribus et écrans digitaux dans la rue, pour être vu de tous sur votre zone.",goals:{notoriete:3,magasin:2,evenement:2,nouveaute:2},cible:['part']},
+ {id:'tv',e:'📺',t:"Publicité TV",d:"Des formats TV accessibles et ciblés par zone pour donner de l'ampleur à votre marque.",goals:{notoriete:3,nouveaute:1},cible:['part']},
+ {id:'creation',e:'🎨',t:"Création de contenus",d:"Visuels, vidéos et messages conçus pour vos campagnes et vos réseaux sociaux.",goals:{notoriete:1,nouveaute:1},cible:['part','ent']},
+ {id:'journal',e:'📰',t:"Distribution de votre magazine",d:"Votre journal municipal ou bulletin distribué dans tous les foyers de la commune.",goals:{notoriete:2,evenement:2},cible:['part']}
+];
+
+const GOAL_TXT={magasin:"plus de monde en point de vente",site:"plus de visites sur votre site",leads:"trouver de nouveaux clients",fidel:"faire revenir vos clients",nouveaute:"lancer une nouveauté",notoriete:"vous faire connaître",evenement:"annoncer un événement"};
+
+/* ===== Moteur ===== */
+function compute(A){
+  const S={},R={}; OFFERS.forEach(o=>{S[o.id]=0;R[o.id]=[];});
+  const add=(id,p,txt)=>{S[id]+=p; if(txt&&p>0) R[id].push([p,txt]);};
+  const has=(k,v)=>(A[k]||[]).includes(v);
+
+  A.goals.forEach(g=>OFFERS.forEach(o=>{const w=o.goals[g]||0; if(w) add(o.id,w*2,w>=2?`Répond à votre objectif : ${GOAL_TXT[g]}.`:null);}));
+
+  const c=A.cible==='both'?['part','ent']:[A.cible];
+  OFFERS.forEach(o=>{ if(!c.some(x=>o.cible.includes(x))) add(o.id,-10); });
+
+  if(has('souscible','tous')){add('isa',3,"Les boîtes aux lettres touchent 100 % des foyers d'une zone.");add('journal',1);}
+  if(has('souscible','arrivants')){add('fichiers',3,"Nous pouvons cibler les nouveaux arrivants de votre zone.");add('courrier',2,"Un courrier de bienvenue marche très bien auprès des nouveaux arrivants.");}
+  if(has('souscible','seniors')){add('courrier',3,"Les seniors lisent attentivement leur courrier.");add('isa',1);add('social',-1);}
+  if(has('souscible','jeunes')){add('social',3,"Les jeunes se touchent d'abord sur Instagram.");add('sms',1);add('isa',-1);}
+  if(has('souscible','familles')){add('isa',2,"Les boîtes aux lettres touchent toutes les familles d'un quartier.");add('social',1);}
+  if(has('souscible','proprio')){add('isa',2,"Nous pouvons cibler uniquement les quartiers pavillonnaires.");add('courrier',2,"Un fichier de propriétaires permet un courrier très ciblé.");add('fichiers',2);}
+  if(has('souscible','actifs')){add('fichiers',1,"Nous pouvons cibler par profil socio-professionnel.");add('social',1);add('sea',1);}
+  if((A.souscible||[]).some(v=>ENT.includes(v))){add('fichiers',3,"Nous louons des fichiers d'entreprises par secteur, taille et zone.");add('email',2,"L'e-mail est le canal le plus direct pour toucher des décideurs.");add('courrier',1);}
+  if(has('souscible','sante_pro')) add('fichiers',2,"Nous disposons de fichiers de professionnels de santé.");
+  if(has('souscible','public')) add('courrier',2,"Le courrier reste le canal de référence auprès des collectivités.");
+
+  switch(A.zone){
+    case 'quartier':add('isa',4,"C'est le levier le plus efficace dans un rayon proche.");add('social',2,"La diffusion peut se limiter à quelques kilomètres autour de vous.");add('zone',2,"Pour savoir précisément quelles rues travailler.");add('sms',1);add('tv',-8);add('affiliation',-2);add('seo',-1);break;
+    case 'ville':add('isa',2);add('affichage',2,"Les abribus et écrans couvrent votre ville et ses alentours.");add('social',2);add('zone',1);add('tv',-4);break;
+    case 'dept':add('affichage',2);add('tv',1);add('sea',1);add('fichiers',1);add('courrier',1);add('isa',1);break;
+    case 'france':add('sea',3,"Google couvre toute la France avec une seule campagne.");add('seo',2);add('email',2,"L'e-mailing touche une cible nationale sans contrainte de zone.");add('affiliation',2);add('isa',-2);add('zone',-3);add('affichage',-1);break;
+  }
+
+  if(A.etab==='aucun'){add('isa',-2);add('zone',-4);add('affichage',-2);add('sea',1);add('seo',1);}
+  if(A.etab==='quelques') add('zone',1);
+  if(A.etab==='reseau'){add('zone',2,"Avec plusieurs établissements, l'étude évite que vos points de vente se fassent concurrence.");add('tv',2);add('affichage',1);add('base',1);}
+
+  if(has('fichier','postal')){add('courrier',3,"Vous avez déjà les adresses de vos clients : le courrier peut partir vite.");add('base',2,"Un fichier à jour évite les retours et les doublons.");}
+  if(has('fichier','emails')){add('email',3,"Votre fichier e-mail est exploitable tout de suite.");add('base',1);}
+  if(has('fichier','mobiles')){add('sms',3,"Vous avez les mobiles de vos clients : le SMS est lu en quelques minutes.");add('base',1);}
+  if(has('fichier','none')){add('fichiers',3,"Sans fichier, nous vous en louons un selon vos critères.");add('base',-8);}
+
+  if(has('canaux','rien')){add('creation',3,"Nous créons vos visuels et vos messages, vous n'avez rien à préparer.");add('isa',1);add('social',1);}
+  if(!has('canaux','social')&&!has('canaux','rien')) add('social',1);
+  if(!has('canaux','google')&&(A.goals.includes('site')||A.goals.includes('leads'))) add('sea',1,"Une source de contacts que vous n'exploitez pas encore.");
+  if(has('canaux','social')) add('creation',1);
+  if(has('canaux','google')) add('seo',1);
+  if(has('canaux','media')){add('tv',1);add('affichage',1);}
+
+  switch(A.site){
+    case 'ecommerce':add('affiliation',3,"Avec un site marchand, vous pouvez ne payer qu'à la vente.");add('sea',2);add('email',1);break;
+    case 'vitrine':add('seo',2,"Votre site peut ressortir bien mieux sur Google.");add('sea',1);break;
+    case 'reseaux':add('social',2,"Vos clients vous trouvent déjà sur les réseaux.");add('sea',-3);add('seo',-5);add('affiliation',-10);add('creation',1);break;
+    case 'non':add('sea',-5);add('seo',-6);add('affiliation',-10);add('creation',1);add('isa',1);break;
+  }
+
+  switch(A.secteur){
+    case 'restauration':add('sms',2);add('social',2,"Restaurants et loisirs se choisissent beaucoup sur Instagram.");add('isa',1);break;
+    case 'commerce':add('isa',2,"Le prospectus reste un déclencheur de visite majeur en magasin.");add('sms',1);add('social',1);break;
+    case 'artisan':add('isa',2,"Les artisans trouvent beaucoup de chantiers par le boîtage de quartier.");add('sea',2,"Les demandes de devis passent beaucoup par Google.");add('fichiers',1);break;
+    case 'sante':add('social',2);add('sms',2,"Le SMS est idéal pour les rappels et les offres à vos clients.");add('courrier',1);break;
+    case 'auto':add('courrier',2,"Le courrier aux propriétaires de véhicules fonctionne bien en automobile.");add('base',1);add('fichiers',1);add('social',1);break;
+    case 'immo':add('isa',3,"Le boîtage par quartier est le levier historique pour rentrer des mandats.");add('courrier',2);add('fichiers',1);break;
+    case 'b2b':add('fichiers',3,"Nos fichiers d'entreprises se ciblent par secteur, taille et zone.");add('email',2);add('courrier',1);add('sea',1);add('isa',-4);add('sms',-2);add('social',-1);break;
+    case 'collectivite':add('journal',8,"Nous distribuons votre magazine dans tous les foyers de la commune.");add('isa',2);add('affichage',2);add('sms',1);break;
+  }
+  if(A.secteur!=='collectivite') add('journal',-30);
+
+  switch(A.budget){
+    case 'b1':add('tv',-10);add('affichage',-3);add('zone',-1);break;
+    case 'b2':add('tv',-6);add('affichage',-1);break;
+    case 'b3':add('tv',-1);break;
+    case 'b4':add('tv',2,"Votre budget permet d'envisager la TV.");add('affichage',1);break;
+  }
+
+  return OFFERS.map(o=>({o,s:S[o.id],r:R[o.id].sort((a,b)=>b[0]-a[0]).map(x=>x[1]).filter((t,k,arr)=>arr.indexOf(t)===k).slice(0,2)}))
+    .sort((a,b)=>b.s-a.s).slice(0,4);
+}
+
+/* ===== Quiz UI ===== */
+const A={goals:[],souscible:[],fichier:[],canaux:[],contact:{}};
+let i=0;
+const qWrap=document.getElementById('qWrap'), next=document.getElementById('next'), back=document.getElementById('back');
+const visibleOpts=q=>q.opts.filter(o=>!o.when||o.when(A));
+const label=(key,v)=>{const q=Q.find(x=>x.key===key);const o=q&&q.opts.find(x=>x.v===v);return o?o.t:v;};
+
+function valid(){
+  const q=Q[i];
+  if(q.type==='form') return true;
+  if(q.type==='multi') return (A[q.key]||[]).length>0;
+  return !!A[q.key];
+}
+function render(){
+  const q=Q[i];
+  if(q.key==='souscible'){const ok=visibleOpts(q).map(o=>o.v);A.souscible=A.souscible.filter(v=>ok.includes(v));}
+  document.getElementById('bar').style.width=((i+1)/Q.length*100)+'%';
+  document.getElementById('stepLabel').textContent=`Question ${i+1} sur ${Q.length}`;
+  let h=`<div class="q active"><h2>${q.title}</h2>${q.sub?`<p class="sub">${q.sub}</p>`:''}`;
+  if(q.type==='form'){
+    h+=`<div class="fields">`+q.fields.map(f=>`<div class="field"><label for="f_${f.v}">${f.l}</label><input id="f_${f.v}" type="${f.t}" autocomplete="${f.ac}" data-f="${f.v}" value="${(A.contact[f.v]||'').replace(/"/g,'&quot;')}"></div>`).join('')+`</div>`
+      +`<input type="checkbox" name="botcheck" id="botcheck" style="display:none" tabindex="-1" autocomplete="off">`
+      +`<p class="rgpd">Vos réponses sont transmises à Maxence Desbois, La Poste Solutions Business, uniquement pour vous recontacter au sujet de vos projets de communication. Elles ne sont ni cédées ni utilisées à d'autres fins, et sont conservées au plus 3 ans après notre dernier échange. Vous pouvez demander à les consulter ou à les supprimer à tout moment en écrivant à <a href="mailto:${CONTACT.email}">${CONTACT.email}</a>.</p>`;
+  }else{
+    const multi=q.type==='multi', sel=multi?(A[q.key]||[]):[A[q.key]];
+    h+=`<div class="opts cols-${q.cols||2}">`+visibleOpts(q).map(o=>`<button class="opt${multi?' multi':''}${sel.includes(o.v)?' sel':''}" data-v="${o.v}"><span class="ico">${o.i}</span><span><b>${o.t}</b>${o.s?`<small>${o.s}</small>`:''}</span><span class="check"></span></button>`).join('')+`</div>`;
+    if(q.max) h+=`<div class="limit" id="limit"></div>`;
+  }
+  qWrap.innerHTML=h+`</div>`;
+  back.hidden=i===0;
+  next.innerHTML=i===Q.length-1?'Voir mes leviers <span aria-hidden="true">→</span>':'Suivant <span aria-hidden="true">→</span>';
+  next.disabled=!valid();
+
+  if(q.type==='form'){
+    qWrap.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{A.contact[inp.dataset.f]=inp.value.trim();}));
+    return;
+  }
+  qWrap.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const v=b.dataset.v, o=q.opts.find(x=>x.v===v);
+    if(q.type==='multi'){
+      let arr=A[q.key]||[];
+      if(arr.includes(v)) arr=arr.filter(x=>x!==v);
+      else if(o.excl) arr=[v];
+      else{
+        arr=arr.filter(x=>!q.opts.find(y=>y.v===x).excl);
+        if(q.max&&arr.length>=q.max){document.getElementById('limit').textContent=`${q.max} réponses maximum : retirez-en une pour en choisir une autre.`;return;}
+        arr.push(v);
+      }
+      A[q.key]=arr;
+      const lim=document.getElementById('limit'); if(lim) lim.textContent='';
+      qWrap.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',arr.includes(x.dataset.v)));
+      next.disabled=!valid();
+    }else{
+      A[q.key]=v;
+      qWrap.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));
+      next.disabled=false;
+      setTimeout(go,260);
+    }
+  }));
+}
+function go(){ if(!valid())return; if(i<Q.length-1){i++;render();} else showResult(); }
+next.addEventListener('click',go);
+back.addEventListener('click',()=>{ if(i>0){i--;render();} });
+
+const TIPS={
+  janvier:"<b>Lancement en janvier :</b> le ciblage et les visuels se calent dans les prochains jours. Prenons date rapidement.",
+  printemps:"<b>Lancement au printemps :</b> en préparant dès janvier, vous réservez les meilleures dates de diffusion.",
+  rentree:"<b>Lancement à la rentrée :</b> la préparation se fait idéalement avant l'été.",
+  fin:"<b>Lancement en fin d'année :</b> c'est la période la plus chargée, mieux vaut réserver dès septembre.",
+  nsp:"<b>Calendrier à définir :</b> on peut construire ensemble votre calendrier 2027 autour de vos temps forts."
+};
+
+function showResult(){
+  const top=compute(A);
+  const ranks=['Notre recommandation','À combiner','À envisager','À envisager'];
+  document.getElementById('reco').innerHTML=top.map((x,k)=>`
+    <div class="reco-item"><span class="rank">${ranks[k]}</span>
+      <h3><span class="e">${x.o.e}</span>${x.o.t}</h3>
+      <p>${x.o.d}</p>
+      ${x.r.length?`<ul>${x.r.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
+    </div>`).join('');
+  const chips=[...A.goals.map(g=>label('goals',g)),label('secteur',A.secteur),label('zone',A.zone),label('quand',A.quand)];
+  document.getElementById('chips').innerHTML=chips.map(c=>`<span>${c}</span>`).join('');
+  document.getElementById('tip').innerHTML=`<span>🗓️</span><span>${TIPS[A.quand]||''}</span>`;
+
+  const L=(k,arr)=>arr.map(v=>label(k,v)).join(', ');
+  const C=A.contact;
+  const body=[
+    "Bonjour Maxence,","",
+    "J'ai répondu à votre questionnaire 2027 :",
+    "- Objectifs : "+L('goals',A.goals),
+    "- Secteur : "+label('secteur',A.secteur),
+    "- Établissements : "+label('etab',A.etab),
+    "- Clients : "+label('cible',A.cible)+" ("+L('souscible',A.souscible)+")",
+    "- Zone : "+label('zone',A.zone),
+    "- Fichier clients : "+L('fichier',A.fichier),
+    "- Déjà en place : "+L('canaux',A.canaux),
+    "- Site internet : "+label('site',A.site),
+    "- Lancement : "+label('quand',A.quand),
+    "- Budget : "+label('budget',A.budget),"",
+    "Leviers proposés : "+top.map(x=>x.o.t).join(", "),"",
+    "Nom : "+(C.nom||""),
+    "Entreprise : "+(C.entreprise||""),
+    "Ville : "+(C.ville||""),
+    "Téléphone : "+(C.tel||""),
+    "E-mail : "+(C.email||""),"",
+    "Je suis disponible pour un échange de 15 minutes."
+  ].join("\n");
+  sendAnswers(body,C,top);
+  document.getElementById('mailBtn').href=`mailto:${CONTACT.email}?subject=${encodeURIComponent("Mes projets 2027"+(C.entreprise?" · "+C.entreprise:""))}&body=${encodeURIComponent(body)}`;
+
+  document.getElementById('quizBody').style.display='none';
+  document.getElementById('result').classList.add('active');
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ===== Envoi automatique (Web3Forms) ===== */
+let sent=false;
+function sendAnswers(body,C,top){
+  const st=document.getElementById('sendStatus');
+  const hasContact=!!(C.tel||C.email);
+  if(!CONTACT.web3formsKey||sent){ setStatus(hasContact?'manual':'none'); return; }
+  const bot=document.getElementById('botcheck');
+  const payload={
+    access_key:CONTACT.web3formsKey,
+    subject:"Questionnaire 2027 : "+(C.entreprise||"réponse anonyme")+(C.ville?" ("+C.ville+")":""),
+    from_name:"Questionnaire Projets 2027",
+    botcheck:bot&&bot.checked?true:"",
+    message:body,
+    entreprise:C.entreprise||"", nom:C.nom||"", ville:C.ville||"", telephone:C.tel||"", email:C.email||"",
+    leviers:top.map(x=>x.o.t).join(", ")
+  };
+  if(C.email) payload.replyto=C.email;
+  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(payload)})
+    .then(r=>r.json()).then(j=>{ sent=!!j.success; setStatus(j.success?(hasContact?'ok':'none'):(hasContact?'manual':'none')); })
+    .catch(()=>setStatus(hasContact?'manual':'none'));
+}
+function setStatus(k){
+  const st=document.getElementById('sendStatus'), btn=document.getElementById('mailBtn');
+  if(k==='ok'){ st.innerHTML="✅ <b>C'est envoyé.</b> Je reviens vers vous sous 48 heures ouvrées."; st.style.display='flex'; btn.innerHTML='Ajouter un message <span aria-hidden="true">→</span>'; }
+  else if(k==='manual'){ st.innerHTML="Un dernier clic : envoyez-moi vos réponses avec le bouton ci-dessous."; st.style.display='flex'; }
+  else { st.style.display='none'; }
+}
+
+document.getElementById('restart').addEventListener('click',()=>{
+  sent=false;
+  Object.assign(A,{goals:[],souscible:[],fichier:[],canaux:[],contact:{},secteur:null,etab:null,cible:null,zone:null,site:null,quand:null,budget:null});
+  i=0;
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('quizBody').style.display='block';
+  render();
+});
+
+/* ===== Contact ===== */
+(function(){
+  const tel=document.getElementById('telBtn'); const links=[];
+  links.push(`<a href="mailto:${CONTACT.email}?subject=${encodeURIComponent("Mes projets 2027")}">✉️ ${CONTACT.email}</a>`);
+  if(CONTACT.phone){const t=CONTACT.phone.replace(/\s/g,'');tel.href='tel:'+t;tel.textContent='Appeler Maxence · '+CONTACT.phone;links.push(`<a href="tel:${t}">📞 ${CONTACT.phone}</a>`);}
+  else tel.style.display='none';
+  if(CONTACT.linkedin) links.push(`<a href="${CONTACT.linkedin}" target="_blank" rel="noopener">in&nbsp; LinkedIn</a>`);
+  document.getElementById('whoLinks').innerHTML=links.join('');
+})();
+
+render();
+
+</script>
+</body>
+</html>
