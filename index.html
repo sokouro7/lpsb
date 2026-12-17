@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vos projets 2027 | La Poste Solutions Business</title>
+<title>Votre diagnostic 2027 | La Poste Solutions Business</title>
 <meta name="description" content="Répondez à quelques questions et découvrez les leviers de communication adaptés à vos projets 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -166,6 +166,15 @@
   .rgpd{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.5}
   .rgpd a{color:var(--muted)}
   .sent{display:none;margin-top:14px;gap:10px;background:#E8F6EE;color:#0B5C34;border-radius:14px;padding:14px 16px;font-size:14.5px}
+  .hero .wrap{position:relative;z-index:1}
+  #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .btn.ready{animation:nudge .6s ease}
+  @keyframes nudge{0%,100%{transform:none}40%{transform:translateX(5px)}70%{transform:translateX(-2px)}}
+  .sent{align-items:flex-start}
+  .diag{margin-top:12px;font-size:16px;line-height:1.55;background:var(--bg);border-left:4px solid var(--yellow);border-radius:10px;padding:14px 16px}
+  .diag b{font-weight:700}
+  .reco-h{font-size:18px;font-weight:800;margin-top:24px}
+  .req{font-size:12.5px;color:var(--muted);margin-top:10px}
 </style>
 </head>
 <body>
@@ -178,16 +187,17 @@
 </header>
 
 <div class="hero">
+  <canvas id="snow" aria-hidden="true"></canvas>
   <div class="wrap">
-    <h1>Préparez dès maintenant vos projets <em>pour 2027</em></h1>
-    <p class="lead">Deux minutes pour faire le point. Vous repartez avec les leviers les plus utiles pour votre activité, et un interlocuteur sur votre zone pour les mettre en place.</p>
+    <h1>Faites le bilan de 2026, <em>préparez 2027</em></h1>
+    <p class="lead">2 minutes pour obtenir votre diagnostic et les bons leviers pour l'an prochain, avec un interlocuteur sur votre zone pour les mettre en place.</p>
     <div class="pills">
       <span class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="#FFC300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Communiquer</span>
       <span class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="#FFC300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Fidéliser</span>
       <span class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="#FFC300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Développer</span>
     </div>
     <div class="hero-actions">
-      <a class="btn btn-yellow" href="#quiz">Commencer <span aria-hidden="true">→</span></a>
+      <a class="btn btn-yellow" href="#quiz">Faire mon diagnostic <span aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="#solutions">Voir toutes les solutions</a>
     </div>
   </div>
@@ -208,8 +218,10 @@
 
     <!-- RESULT -->
     <div class="result" id="result">
-      <span class="kicker">Votre plan 2027</span>
-      <h2 id="resTitle">Les leviers qui vous correspondent</h2>
+      <span class="kicker">Votre diagnostic 2027</span>
+      <h2 id="resTitle">Votre diagnostic 2027</h2>
+      <p class="diag" id="diag"></p>
+      <h3 class="reco-h">Les leviers qui vous correspondent</h3>
       <div class="chips" id="chips"></div>
       <div class="reco" id="reco"></div>
       <div class="tip" id="tip"></div>
@@ -222,7 +234,7 @@
         </div>
         <div class="acts">
           <a class="btn btn-yellow" id="mailBtn" href="#">Recevoir ma proposition <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" id="telBtn" href="#">Appeler Maxence</a>
+          <a class="btn btn-ghost" id="telBtn" href="#">Appeler</a>
         </div>
       </div>
       <button class="restart" id="restart">Refaire le questionnaire</button>
@@ -307,12 +319,12 @@
 <div class="wrap">
   <div class="contact" id="contact">
     <div>
-      <h2>Votre interlocuteur dans l'<em>Essonne</em> et le <em>Val-de-Marne</em></h2>
-      <p>J'accompagne les commerces, artisans, PME et ETI du 91 et du 94 sur leurs actions de communication locales et nationales.</p>
+      <h2 id="whoTitle">Votre interlocuteur sur <em>votre secteur</em></h2>
+      <p id="whoText">Nous accompagnons les commerces, artisans, PME, ETI et collectivités sur leurs actions de communication locales et nationales.</p>
     </div>
     <div class="who">
-      <div class="name">Maxence Desbois</div>
-      <div class="role">La Poste Solutions Business · 91 et 94</div>
+      <div class="name" id="whoName"></div>
+      <div class="role" id="whoRole"></div>
       <div class="links" id="whoLinks"></div>
     </div>
   </div>
@@ -322,18 +334,68 @@
 
 <script>
 /* ===== À PERSONNALISER ===== */
-const CONTACT = {
-  email: "maxence.desbois@laposte.fr",   // à vérifier
-  phone: "",                              // ex. "06 00 00 00 00" (laisser vide pour masquer)
-  linkedin: "https://www.linkedin.com/in/maxence-desbois/",
-  web3formsKey: "f39b2459-67f5-41d4-91a9-e18eb09dce53",
-  confirmation: "Je reviens vers vous très vite pour en parler."   // texte affiché après l envoi
+/* ===== À PERSONNALISER ===== */
+/* Clé Web3Forms : boîte partagée vendeurlaposte@gmail.com, qui reçoit tous les questionnaires */
+const WEB3FORMS_KEY = "d6e21017-5d86-4ce3-9bc9-13df05c5a84f";
+
+/* Un vendeur = un lien : https://sokouro7.github.io/lpsb/?v=identifiant
+   Pour ajouter un vendeur : copier un bloc, changer l'identifiant (minuscules, sans espace ni accent) et ses infos. */
+const VENDEURS = {
+  maxence: {
+    prenom: "Maxence", nom: "Maxence Desbois",
+    email: "maxence.desbois@laposte.fr",
+    phone: "",                                   // ex. "06 00 00 00 00" (vide = bouton Appeler masqué)
+    linkedin: "https://www.linkedin.com/in/maxence-desbois/",
+    zone: "l'Essonne et le Val-de-Marne", zoneCourte: "91 et 94"
+  },
+  bao: {
+    prenom: "Bao", nom: "Bao",                   // à compléter : prénom et nom
+    email: "", phone: "", linkedin: "",
+    zone: "votre secteur", zoneCourte: "Île-de-France"
+  },
+  fabio: {
+    prenom: "Fabio", nom: "Fabio",
+    email: "", phone: "", linkedin: "",
+    zone: "votre secteur", zoneCourte: "Île-de-France"
+  },
+  wilfried: {
+    prenom: "Wilfried", nom: "Wilfried",
+    email: "", phone: "", linkedin: "",
+    zone: "votre secteur", zoneCourte: "Île-de-France"
+  }
 };
+
+/* Lien sans ?v= (ou identifiant inconnu) : page générique */
+const SANS_VENDEUR = {
+  prenom: "", nom: "La Poste Solutions Business",
+  email: "", phone: "", linkedin: "",
+  zone: "toute l'Île-de-France", zoneCourte: "Île-de-France"
+};
+
+const VOEUX = "Passez de belles fêtes !";   // message de fin, à adapter selon la saison
+
+const VID = (new URLSearchParams(location.search).get('v')||'').toLowerCase().trim();
+const CONTACT = Object.assign({id: VENDEURS[VID] ? VID : ''}, VENDEURS[VID] || SANS_VENDEUR);
+const TAG = CONTACT.prenom ? CONTACT.prenom : "Sans vendeur";
 
 /* ===== Questions ===== */
 const ENT = ['tpe','pme','sante_pro','public'];
 const Q = [
- {key:'goals',type:'multi',max:3,cols:2,title:"Qu'attendez-vous de votre prochaine campagne ?",sub:"Jusqu'à 3 réponses.",opts:[
+ {key:'bilan',type:'single',cols:2,title:"Comment s'est passée votre année 2026 ?",sub:"Pour commencer, un rapide bilan.",opts:[
+  {v:'top',i:'🚀',t:"Très bonne année"},
+  {v:'bien',i:'🙂',t:"Plutôt bonne"},
+  {v:'moyen',i:'😐',t:"Correcte, sans plus"},
+  {v:'dur',i:'🌧️',t:"Compliquée"}]},
+ {key:'manque',type:'multi',max:2,cols:2,title:"Qu'est-ce qui vous a le plus manqué en 2026 ?",sub:"Jusqu'à 2 réponses.",opts:[
+  {v:'passage',i:'🚶',t:"Du passage",s:"En magasin, en agence, au restaurant"},
+  {v:'nouveaux',i:'🎯',t:"De nouveaux clients",s:"Contacts, devis, rendez-vous"},
+  {v:'fideles',i:'🤝',t:"Des clients qui reviennent"},
+  {v:'visibilite',i:'📣',t:"De la visibilité",s:"On ne vous connaît pas assez autour de vous"},
+  {v:'web',i:'🖱️',t:"Du trafic sur votre site"},
+  {v:'creux',i:'📉',t:"De la régularité",s:"Des périodes creuses difficiles à remplir"},
+  {v:'temps',i:'⏳',t:"Du temps pour communiquer"},
+  {v:'rien',i:'✅',t:"Rien de particulier",excl:true}]},
+ {key:'goals',type:'multi',max:3,cols:2,title:"Et pour 2027, qu'attendez-vous en priorité ?",sub:"Jusqu'à 3 réponses.",opts:[
   {v:'magasin',i:'🏪',t:"Plus de monde en point de vente",s:"Trafic en magasin, en agence, au restaurant"},
   {v:'site',i:'🖱️',t:"Plus de visites sur votre site",s:"Trafic web, ventes ou réservations en ligne"},
   {v:'leads',i:'🎯',t:"Trouver de nouveaux clients",s:"Contacts, demandes de devis, rendez-vous"},
@@ -350,11 +412,6 @@ const Q = [
   {v:'immo',i:'🔑',t:"Immobilier"},
   {v:'b2b',i:'🏭',t:"Services aux entreprises, industrie, négoce"},
   {v:'collectivite',i:'🏛️',t:"Collectivité, association, enseignement"}]},
- {key:'etab',type:'single',cols:2,title:"Combien d'établissements avez-vous ?",sub:"Boutiques, agences, restaurants, sites…",opts:[
-  {v:'un',i:'1️⃣',t:"Un seul"},
-  {v:'quelques',i:'🔢',t:"De 2 à 5"},
-  {v:'reseau',i:'🕸️',t:"6 ou plus, ou un réseau"},
-  {v:'aucun',i:'💻',t:"Aucun lieu qui accueille du public",s:"Vente en ligne, à domicile, chez le client"}]},
  {key:'cible',type:'single',cols:3,title:"Vos clients sont plutôt…",sub:"Ceux que vous voulez toucher en 2027.",opts:[
   {v:'part',i:'🏠',t:"Des particuliers"},
   {v:'ent',i:'🏢',t:"Des entreprises",s:"Professionnels, donneurs d'ordre, collectivités"},
@@ -381,18 +438,15 @@ const Q = [
   {v:'emails',i:'📧',t:"Des adresses e-mail"},
   {v:'mobiles',i:'📱',t:"Des numéros de mobile"},
   {v:'none',i:'🚫',t:"Pas de fichier exploitable",excl:true}]},
- {key:'canaux',type:'multi',cols:2,title:"Que faites-vous déjà pour communiquer ?",sub:"Plusieurs réponses possibles.",opts:[
-  {v:'social',i:'📱',t:"Réseaux sociaux"},
-  {v:'google',i:'🔎',t:"Google",s:"Annonces ou référencement"},
-  {v:'papier',i:'📬',t:"Prospectus ou courrier"},
-  {v:'direct',i:'💬',t:"E-mail ou SMS"},
-  {v:'media',i:'📺',t:"Affichage, radio ou TV"},
-  {v:'rien',i:'🌱',t:"Rien de régulier pour l'instant",excl:true}]},
- {key:'site',type:'single',cols:2,title:"Avez-vous un site internet ?",opts:[
-  {v:'ecommerce',i:'🛒',t:"Oui, avec vente ou réservation en ligne"},
-  {v:'vitrine',i:'🖥️',t:"Oui, un site vitrine"},
-  {v:'reseaux',i:'📱',t:"Seulement des pages sur les réseaux"},
-  {v:'non',i:'✖️',t:"Pas encore"}]},
+ {key:'presence',type:'multi',cols:2,title:"Aujourd'hui, où vous trouve-t-on ?",sub:"Ce que vous avez ou faites déjà. Plusieurs réponses possibles.",opts:[
+  {v:'ecommerce',i:'🛒',t:"Un site avec vente ou réservation en ligne"},
+  {v:'vitrine',i:'🖥️',t:"Un site vitrine"},
+  {v:'social',i:'📱',t:"Les réseaux sociaux"},
+  {v:'google',i:'🔎',t:"Des annonces Google"},
+  {v:'papier',i:'📬',t:"Des prospectus ou courriers"},
+  {v:'direct',i:'💬',t:"Des e-mails ou SMS à vos clients"},
+  {v:'media',i:'📺',t:"De l'affichage, de la radio ou de la TV"},
+  {v:'rien',i:'🌱',t:"Pas grand-chose pour l'instant",excl:true}]},
  {key:'quand',type:'single',cols:2,title:"Quand souhaitez-vous lancer la campagne ?",sub:"Une campagne se prépare en général 3 à 6 semaines avant.",opts:[
   {v:'janvier',i:'❄️',t:"Dès janvier"},
   {v:'printemps',i:'🌱',t:"Au printemps",s:"Mars à juin"},
@@ -405,9 +459,9 @@ const Q = [
   {v:'b3',i:'💶',t:"De 5 000 à 15 000 €"},
   {v:'b4',i:'💶',t:"Plus de 15 000 €"},
   {v:'nsp',i:'🤔',t:"Je ne sais pas encore"}]},
- {key:'contact',type:'form',title:"Dernière étape : où vous envoyer vos idées ?",sub:"Facultatif. Vos leviers s'affichent dans tous les cas.",fields:[
+ {key:'contact',type:'form',title:"Où vous envoyer votre diagnostic ?",sub:"Le nom de l'entreprise et un téléphone ou un e-mail suffisent.",fields:[
   {v:'nom',l:"Prénom et nom",t:'text',ac:'name'},
-  {v:'entreprise',l:"Entreprise",t:'text',ac:'organization'},
+  {v:'entreprise',l:"Entreprise *",t:'text',ac:'organization'},
   {v:'ville',l:"Ville",t:'text',ac:'address-level2'},
   {v:'tel',l:"Téléphone",t:'tel',ac:'tel'},
   {v:'email',l:"E-mail",t:'email',ac:'email'}]}
@@ -435,13 +489,24 @@ const OFFERS = [
 const GOAL_TXT={magasin:"plus de monde en point de vente",site:"plus de visites sur votre site",leads:"trouver de nouveaux clients",fidel:"faire revenir vos clients",nouveaute:"lancer une nouveauté",notoriete:"vous faire connaître",evenement:"annoncer un événement"};
 
 /* ===== Moteur ===== */
+function derive(A){
+  const p=A.presence||[];
+  A.site=p.includes('ecommerce')?'ecommerce':p.includes('vitrine')?'vitrine':p.includes('social')?'reseaux':'non';
+  A.canaux=p.includes('rien')?['rien']:p.filter(v=>['social','google','papier','direct','media'].includes(v));
+}
+const MANQUE_GOAL={passage:'magasin',nouveaux:'leads',fideles:'fidel',visibilite:'notoriete',web:'site'};
 function compute(A){
+  derive(A);
   const S={},R={}; OFFERS.forEach(o=>{S[o.id]=0;R[o.id]=[];});
   const add=(id,p,txt)=>{S[id]+=p; if(txt&&p>0) R[id].push([p,txt]);};
   const has=(k,v)=>(A[k]||[]).includes(v);
 
   A.goals.forEach(g=>OFFERS.forEach(o=>{const w=o.goals[g]||0; if(w) add(o.id,w*2,w>=2?`Répond à votre objectif : ${GOAL_TXT[g]}.`:null);}));
 
+  (A.manque||[]).forEach(m=>{const g=MANQUE_GOAL[m]; if(g) OFFERS.forEach(o=>{const w=o.goals[g]||0; if(w>=2) add(o.id,w,"Répond à ce qui vous a manqué en 2026.");});});
+  if((A.manque||[]).includes('temps')){add('creation',4,"Nous gérons la campagne de A à Z, vous n'avez rien à préparer.");add('isa',1);add('sms',1);}
+  if((A.manque||[]).includes('creux')){add('sms',3,"Un SMS remplit vite une période creuse.");add('courrier',2,"Une relance de vos clients avant vos périodes calmes lisse l'activité.");add('isa',1);}
+  if(A.bilan==='dur'){add('sms',1);add('isa',1);add('tv',-2);}
   const c=A.cible==='both'?['part','ent']:[A.cible];
   OFFERS.forEach(o=>{ if(!c.some(x=>o.cible.includes(x))) add(o.id,-10); });
 
@@ -510,7 +575,7 @@ function compute(A){
 }
 
 /* ===== Quiz UI ===== */
-const A={goals:[],souscible:[],fichier:[],canaux:[],contact:{}};
+const A={manque:[],goals:[],souscible:[],fichier:[],presence:[],canaux:[],contact:{}};
 let i=0;
 const qWrap=document.getElementById('qWrap'), next=document.getElementById('next'), back=document.getElementById('back');
 const visibleOpts=q=>q.opts.filter(o=>!o.when||o.when(A));
@@ -518,7 +583,7 @@ const label=(key,v)=>{const q=Q.find(x=>x.key===key);const o=q&&q.opts.find(x=>x
 
 function valid(){
   const q=Q[i];
-  if(q.type==='form') return true;
+  if(q.type==='form'){ const C=A.contact; return !!(C.entreprise&&C.entreprise.length>1&&((C.tel&&C.tel.replace(/\D/g,'').length>=9)||(C.email&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(C.email)))); }
   if(q.type==='multi') return (A[q.key]||[]).length>0;
   return !!A[q.key];
 }
@@ -530,8 +595,9 @@ function render(){
   let h=`<div class="q active"><h2>${q.title}</h2>${q.sub?`<p class="sub">${q.sub}</p>`:''}`;
   if(q.type==='form'){
     h+=`<div class="fields">`+q.fields.map(f=>`<div class="field"><label for="f_${f.v}">${f.l}</label><input id="f_${f.v}" type="${f.t}" autocomplete="${f.ac}" data-f="${f.v}" value="${(A.contact[f.v]||'').replace(/"/g,'&quot;')}"></div>`).join('')+`</div>`
+      +`<p class="req">* Obligatoire, avec un téléphone ou un e-mail.</p>`
       +`<input type="checkbox" name="botcheck" id="botcheck" style="display:none" tabindex="-1" autocomplete="off">`
-      +`<p class="rgpd">Vos réponses sont transmises à Maxence Desbois, La Poste Solutions Business, uniquement pour vous recontacter au sujet de vos projets de communication. Elles ne sont ni cédées ni utilisées à d'autres fins, et sont conservées au plus 3 ans après notre dernier échange. Vous pouvez demander à les consulter ou à les supprimer à tout moment en écrivant à <a href="mailto:${CONTACT.email}">${CONTACT.email}</a>.</p>`;
+      +`<p class="rgpd">Vos réponses sont transmises à ${CONTACT.prenom?CONTACT.nom+", ":"l'équipe "}La Poste Solutions Business, uniquement pour vous recontacter au sujet de vos projets de communication. Elles ne sont ni cédées ni utilisées à d'autres fins, et sont conservées au plus 3 ans après notre dernier échange. Vous pouvez demander à les consulter ou à les supprimer à tout moment ${CONTACT.email?`en écrivant à <a href="mailto:${CONTACT.email}">${CONTACT.email}</a>`:"auprès de votre interlocuteur"}.</p>`;
   }else{
     const multi=q.type==='multi', sel=multi?(A[q.key]||[]):[A[q.key]];
     h+=`<div class="opts cols-${q.cols||2}">`+visibleOpts(q).map(o=>`<button class="opt${multi?' multi':''}${sel.includes(o.v)?' sel':''}" data-v="${o.v}"><span class="ico">${o.i}</span><span><b>${o.t}</b>${o.s?`<small>${o.s}</small>`:''}</span><span class="check"></span></button>`).join('')+`</div>`;
@@ -539,11 +605,11 @@ function render(){
   }
   qWrap.innerHTML=h+`</div>`;
   back.hidden=i===0;
-  next.innerHTML=i===Q.length-1?'Voir mes leviers <span aria-hidden="true">→</span>':'Suivant <span aria-hidden="true">→</span>';
+  next.innerHTML=i===Q.length-1?'Voir mon diagnostic <span aria-hidden="true">→</span>':'Suivant <span aria-hidden="true">→</span>';
   next.disabled=!valid();
 
   if(q.type==='form'){
-    qWrap.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{A.contact[inp.dataset.f]=inp.value.trim();}));
+    qWrap.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{A.contact[inp.dataset.f]=inp.value.trim();next.disabled=!valid();}));
     return;
   }
   qWrap.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
@@ -565,7 +631,7 @@ function render(){
       A[q.key]=v;
       qWrap.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));
       next.disabled=false;
-      setTimeout(go,260);
+      next.classList.add('ready'); setTimeout(()=>next.classList.remove('ready'),700);
     }
   }));
 }
@@ -581,8 +647,21 @@ const TIPS={
   nsp:"<b>Calendrier à définir :</b> on peut construire ensemble votre calendrier 2027 autour de vos temps forts."
 };
 
+const BILAN_TXT={
+  top:"2026 a été une très bonne année. L'enjeu de 2027 : garder cet élan et en profiter pour aller chercher plus loin.",
+  bien:"2026 a plutôt bien marché. 2027 peut être l'année où vous accélérez.",
+  moyen:"2026 a été correcte, sans plus. Quelques actions bien ciblées peuvent faire la différence en 2027.",
+  dur:"2026 a été compliquée. 2027 se prépare maintenant, avec des actions simples et dont on mesure les résultats."
+};
 function showResult(){
   const top=compute(A);
+  const man=(A.manque||[]).filter(m=>m!=='rien').map(m=>label('manque',m).toLowerCase());
+  const gl=A.goals.map(g=>label('goals',g).toLowerCase());
+  const liste=a=>a.length>1?a.slice(0,-1).join(', ')+' et '+a.slice(-1):(a[0]||'');
+  document.getElementById('resTitle').textContent=A.contact.entreprise?"Le bilan de "+A.contact.entreprise:"Votre bilan et vos priorités";
+  document.getElementById('diag').innerHTML=(BILAN_TXT[A.bilan]||'')
+    +(man.length?` Ce qui vous a manqué : <b>${liste(man)}</b>.`:'')
+    +` Votre priorité pour 2027 : <b>${liste(gl)}</b>.`;
   const ranks=['Notre recommandation','À combiner','À envisager','À envisager'];
   document.getElementById('reco').innerHTML=top.map((x,k)=>`
     <div class="reco-item"><span class="rank">${ranks[k]}</span>
@@ -590,23 +669,23 @@ function showResult(){
       <p>${x.o.d}</p>
       ${x.r.length?`<ul>${x.r.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
     </div>`).join('');
-  const chips=[...A.goals.map(g=>label('goals',g)),label('secteur',A.secteur),label('zone',A.zone),label('quand',A.quand)];
+  const chips=[label('secteur',A.secteur),label('zone',A.zone),label('quand',A.quand)];
   document.getElementById('chips').innerHTML=chips.map(c=>`<span>${c}</span>`).join('');
   document.getElementById('tip').innerHTML=`<span>🗓️</span><span>${TIPS[A.quand]||''}</span>`;
 
   const L=(k,arr)=>arr.map(v=>label(k,v)).join(', ');
   const C=A.contact;
   const body=[
-    "Bonjour Maxence,","",
+    "Bonjour"+(CONTACT.prenom?" "+CONTACT.prenom:"")+",","",
     "J'ai répondu à votre questionnaire 2027 :",
-    "- Objectifs : "+L('goals',A.goals),
+    "- Bilan 2026 : "+label('bilan',A.bilan),
+    "- Ce qui a manqué en 2026 : "+L('manque',A.manque),
+    "- Priorités 2027 : "+L('goals',A.goals),
     "- Secteur : "+label('secteur',A.secteur),
-    "- Établissements : "+label('etab',A.etab),
     "- Clients : "+label('cible',A.cible)+" ("+L('souscible',A.souscible)+")",
     "- Zone : "+label('zone',A.zone),
     "- Fichier clients : "+L('fichier',A.fichier),
-    "- Déjà en place : "+L('canaux',A.canaux),
-    "- Site internet : "+label('site',A.site),
+    "- Présence actuelle : "+L('presence',A.presence),
     "- Lancement : "+label('quand',A.quand),
     "- Budget : "+label('budget',A.budget),"",
     "Leviers proposés : "+top.map(x=>x.o.t).join(", "),"",
@@ -618,7 +697,7 @@ function showResult(){
     "Je suis disponible pour un échange de 15 minutes."
   ].join("\n");
   sendAnswers(body,C,top);
-  document.getElementById('mailBtn').href=`mailto:${CONTACT.email}?subject=${encodeURIComponent("Mes projets 2027"+(C.entreprise?" · "+C.entreprise:""))}&body=${encodeURIComponent(body)}`;
+  document.getElementById('mailBtn').href=`mailto:${CONTACT.email}?subject=${encodeURIComponent("["+TAG+"] Mes projets 2027"+(C.entreprise?" · "+C.entreprise:""))}&body=${encodeURIComponent(body)}`;
 
   document.getElementById('quizBody').style.display='none';
   document.getElementById('result').classList.add('active');
@@ -630,12 +709,13 @@ let sent=false;
 function sendAnswers(body,C,top){
   const st=document.getElementById('sendStatus');
   const hasContact=!!(C.tel||C.email);
-  if(!CONTACT.web3formsKey||sent){ setStatus(hasContact?'manual':'none'); return; }
+  if(!WEB3FORMS_KEY||sent){ setStatus(hasContact?'manual':'nocontact'); return; }
   const bot=document.getElementById('botcheck');
   const payload={
-    access_key:CONTACT.web3formsKey,
-    subject:"Questionnaire 2027 : "+(C.entreprise||"réponse anonyme")+(C.ville?" ("+C.ville+")":""),
-    from_name:"Questionnaire Projets 2027",
+    access_key:WEB3FORMS_KEY,
+    subject:"["+TAG+"] Questionnaire 2027 : "+(C.entreprise||"réponse anonyme")+(C.ville?" ("+C.ville+")":""),
+    from_name:"Questionnaire 2027 · "+TAG,
+    vendeur:TAG+(CONTACT.id?" ("+CONTACT.id+")":""),
     botcheck:bot&&bot.checked?true:"",
     message:body,
     entreprise:C.entreprise||"", nom:C.nom||"", ville:C.ville||"", telephone:C.tel||"", email:C.email||"",
@@ -643,19 +723,22 @@ function sendAnswers(body,C,top){
   };
   if(C.email) payload.replyto=C.email;
   fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(payload)})
-    .then(r=>r.json()).then(j=>{ sent=!!j.success; setStatus(j.success?(hasContact?'ok':'none'):(hasContact?'manual':'none')); })
-    .catch(()=>setStatus(hasContact?'manual':'none'));
+    .then(r=>r.json()).then(j=>{ sent=!!j.success; setStatus(j.success?(hasContact?'ok':'nocontact'):(hasContact?'manual':'nocontact')); })
+    .catch(()=>setStatus(hasContact?'manual':'nocontact'));
 }
 function setStatus(k){
   const st=document.getElementById('sendStatus'), btn=document.getElementById('mailBtn');
-  if(k==='ok'){ st.innerHTML="✅ <b>C'est bien reçu.</b> "+CONTACT.confirmation; st.style.display='flex'; btn.innerHTML='Ajouter un message <span aria-hidden="true">→</span>'; }
+  if(k==='manual'&&!CONTACT.email) k='none';
+  const qui = CONTACT.prenom ? CONTACT.nom : "votre conseiller La Poste Solutions Business";
+  if(k==='ok'){ st.innerHTML="<span>🎄</span><span><b>Très bien, c'est noté !</b> Vous serez recontacté très bientôt par "+qui+". "+VOEUX+"</span>"; st.style.display='flex'; btn.innerHTML='Ajouter un message <span aria-hidden="true">→</span>'; }
+  else if(k==='nocontact'){ st.innerHTML="<span>🎄</span><span><b>Merci !</b> Pour être recontacté par "+qui+", revenez à l'étape précédente et laissez votre téléphone ou votre e-mail. "+VOEUX+"</span>"; st.style.display='flex'; }
   else if(k==='manual'){ st.innerHTML="Un dernier clic : envoyez-moi vos réponses avec le bouton ci-dessous."; st.style.display='flex'; }
   else { st.style.display='none'; }
 }
 
 document.getElementById('restart').addEventListener('click',()=>{
   sent=false;
-  Object.assign(A,{goals:[],souscible:[],fichier:[],canaux:[],contact:{},secteur:null,etab:null,cible:null,zone:null,site:null,quand:null,budget:null});
+  Object.assign(A,{bilan:null,manque:[],goals:[],souscible:[],fichier:[],presence:[],canaux:[],contact:{},secteur:null,cible:null,zone:null,site:null,quand:null,budget:null});
   i=0;
   document.getElementById('result').classList.remove('active');
   document.getElementById('quizBody').style.display='block';
@@ -664,16 +747,56 @@ document.getElementById('restart').addEventListener('click',()=>{
 
 /* ===== Contact ===== */
 (function(){
-  const tel=document.getElementById('telBtn'); const links=[];
-  links.push(`<a href="mailto:${CONTACT.email}?subject=${encodeURIComponent("Mes projets 2027")}">✉️ ${CONTACT.email}</a>`);
-  if(CONTACT.phone){const t=CONTACT.phone.replace(/\s/g,'');tel.href='tel:'+t;tel.textContent='Appeler Maxence · '+CONTACT.phone;links.push(`<a href="tel:${t}">📞 ${CONTACT.phone}</a>`);}
+  document.getElementById('whoName').textContent=CONTACT.nom;
+  document.getElementById('whoRole').textContent=(CONTACT.prenom?"La Poste Solutions Business · ":"")+CONTACT.zoneCourte;
+  if(CONTACT.prenom){
+    document.getElementById('whoTitle').innerHTML="Votre interlocuteur pour <em>"+CONTACT.zone+"</em>";
+    document.getElementById('whoText').textContent="J'accompagne les commerces, artisans, PME, ETI et collectivités de "+CONTACT.zone+" sur leurs actions de communication locales et nationales.";
+  }
+  const tel=document.getElementById('telBtn'), mail=document.getElementById('mailBtn'); const links=[];
+  if(CONTACT.email) links.push(`<a href="mailto:${CONTACT.email}?subject=${encodeURIComponent("["+TAG+"] Mes projets 2027")}">✉️ ${CONTACT.email}</a>`);
+  else mail.style.display='none';
+  if(CONTACT.phone){const t=CONTACT.phone.replace(/\s/g,'');tel.href='tel:'+t;tel.textContent='Appeler '+(CONTACT.prenom||'')+' · '+CONTACT.phone;links.push(`<a href="tel:${t}">📞 ${CONTACT.phone}</a>`);}
   else tel.style.display='none';
   if(CONTACT.linkedin) links.push(`<a href="${CONTACT.linkedin}" target="_blank" rel="noopener">in&nbsp; LinkedIn</a>`);
-  document.getElementById('whoLinks').innerHTML=links.join('');
+  const w=document.getElementById('whoLinks'); w.innerHTML=links.join(''); if(!links.length) w.style.display='none';
 })();
 
 render();
 
+/* ===== Neige et paillettes dorées sur la bannière ===== */
+(function(){
+  const c=document.getElementById('snow'); if(!c) return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx=c.getContext('2d'); let W,H,parts=[],dpr=Math.min(window.devicePixelRatio||1,2);
+  function size(){W=c.offsetWidth;H=c.offsetHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  function mk(top){
+    const gold=Math.random()<.18;
+    return {x:Math.random()*W,y:top?Math.random()*H:-10,r:gold?1.5+Math.random()*2:1+Math.random()*2.6,
+      vy:.25+Math.random()*.7,vx:-.2+Math.random()*.4,ph:Math.random()*6.28,gold,
+      a:gold?.9:.35+Math.random()*.5,flake:!gold&&Math.random()<.25,rot:Math.random()*6.28};
+  }
+  function flake(p){
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.strokeStyle=`rgba(255,255,255,${p.a})`;ctx.lineWidth=1;
+    const r=p.r*2.4;for(let k=0;k<3;k++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(-r,0);ctx.lineTo(r,0);ctx.stroke();}
+    ctx.restore();
+  }
+  function init(){size();const n=Math.round(Math.min(170,W*H/4500));parts=Array.from({length:n},()=>mk(true));}
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of parts){
+      p.ph+=.015;p.y+=p.vy;p.x+=p.vx+Math.sin(p.ph)*.3;p.rot+=.004;
+      if(p.y>H+10||p.x<-10||p.x>W+10) Object.assign(p,mk(false));
+      if(p.flake) flake(p);
+      else{
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);
+        ctx.fillStyle=p.gold?`rgba(255,195,0,${p.a*(.6+.4*Math.sin(p.ph*4))})`:`rgba(255,255,255,${p.a})`;ctx.fill();
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  window.addEventListener('resize',init);init();tick();
+})();
 </script>
 </body>
 </html>
